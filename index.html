@@ -1,429 +1,380 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameVault - Online Arcade</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d101b">
+  <meta name="description" content="Discover your next favorite game in the GameVault arcade catalog.">
+  <title>GameVault — Online Arcade</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, sans-serif;
+      background: #0d101b;
+      color: #fff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --panel: #171a29;
+      --card: #1b1e30;
+      --muted: #a3a5b5;
+      --accent: #a78bfa;
+      --bright: #8055ff;
+    }
 
-<style>
+    * { box-sizing: border-box; }
 
-* {
-  box-sizing: border-box;
-}
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: #0d101b;
+    }
 
-body {
-  margin: 0;
-  background: #0d101b;
-  color: white;
-  font-family: Arial, sans-serif;
-}
+    a { color: inherit; }
 
-header {
-  background: #171a29;
-  padding: 20px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #303345;
-}
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 5%;
+      background: var(--panel);
+      border-bottom: 1px solid #303345;
+    }
 
-.logo {
-  color: #a78bfa;
-  font-weight: bold;
-  font-size: 28px;
-}
+    .logo {
+      color: var(--accent);
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
 
-nav {
-  display: flex;
-  gap: 20px;
-}
+    nav { display: flex; align-items: center; gap: 22px; }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  cursor: pointer;
-}
+    nav a, .nav-button {
+      padding: 8px 0;
+      color: #eee;
+      font: inherit;
+      text-decoration: none;
+    }
 
-.hero {
-  background: linear-gradient(120deg, #5129a8, #171a29);
-  margin: 30px 5%;
-  border-radius: 20px;
-  padding: 50px 35px;
-}
+    nav a:hover, .nav-button:hover { color: var(--accent); }
 
-.hero h1 {
-  font-size: 42px;
-  margin: 15px 0;
-}
+    .nav-button {
+      padding: 8px 13px;
+      border: 1px solid #514475;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+    }
 
-.hero p {
-  color: #ddd;
-  font-size: 17px;
-}
+    main { padding-bottom: 24px; }
 
-.tag {
-  color: #d7c5ff;
-  font-size: 13px;
-  letter-spacing: 3px;
-}
+    .hero {
+      margin: 30px 5%;
+      padding: 48px 35px;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #5129a8, #171a29);
+    }
 
-#search {
-  background: #202437;
-  color: white;
-  border: 1px solid #41445a;
-  border-radius: 10px;
-  padding: 15px;
-  width: 90%;
-  margin: 0 5%;
-  font-size: 16px;
-}
+    .tag {
+      color: #d7c5ff;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
 
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 25px 5%;
-}
+    .hero h1 { margin: 15px 0; font-size: clamp(30px, 5vw, 44px); }
+    .hero p { margin-bottom: 0; color: #ddd; font-size: 17px; }
 
-.categories button {
-  background: #25283b;
-  color: white;
-  padding: 10px 18px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
+    .catalogue-controls { margin: 0 5%; }
 
-.categories button:hover,
-.categories button.active {
-  background: #8055ff;
-}
+    #search {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #41445a;
+      border-radius: 10px;
+      outline: none;
+      background: #202437;
+      color: white;
+      font: inherit;
+    }
 
-.section-title {
-  margin: 25px 5%;
-  font-size: 25px;
-}
+    #search:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 2px solid #c4b5fd;
+      outline-offset: 3px;
+    }
 
-.games {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
-  margin: 20px 5%;
-}
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
 
-.game {
-  background: #1b1e30;
-  border-radius: 13px;
-  overflow: hidden;
-  transition: 0.25s;
-  border: 1px solid #303345;
-}
+    .category {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #25283b;
+      color: white;
+      cursor: pointer;
+    }
 
-.game:hover {
-  transform: translateY(-7px);
-  border-color: #a78bfa;
-  box-shadow: 0 0 20px #8055ff44;
-}
+    .category:hover, .category[aria-pressed="true"] { background: var(--bright); }
 
-.cover {
-  height: 145px;
-  background: linear-gradient(135deg, #47327a, #202438);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 65px;
-  overflow: hidden;
-}
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 5% 12px;
+    }
 
-.cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+    .section-heading h2 { margin: 0; font-size: 25px; }
+    #result-count { color: var(--muted); font-size: 14px; }
 
-.details {
-  padding: 15px;
-}
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 20px 5%;
+    }
 
-.details h3 {
-  margin: 0 0 7px;
-  font-size: 18px;
-}
+    .game {
+      overflow: hidden;
+      border: 1px solid #303345;
+      border-radius: 13px;
+      background: var(--card);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
 
-.details p {
-  color: #a3a5b5;
-  font-size: 13px;
-}
+    .game:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 0 20px #8055ff44;
+    }
 
-.play {
-  width: 100%;
-  background: #8055ff;
-  border: none;
-  color: white;
-  font-weight: bold;
-  padding: 12px;
-  border-radius: 7px;
-  cursor: pointer;
-}
+    .cover {
+      display: grid;
+      height: 145px;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #47327a, #202438);
+      font-size: 60px;
+    }
 
-.play:hover {
-  background: #9f7aff;
-}
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .details { padding: 15px; }
+    .details h3 { margin: 0 0 7px; font-size: 18px; }
+    .details p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
 
-#loading {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #0d101b;
-  z-index: 100;
-  text-align: center;
-  padding: 25vh 20px;
-}
+    .play {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--bright);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
 
-.loader {
-  width: 65px;
-  height: 65px;
-  border: 6px solid #34344a;
-  border-top-color: #a78bfa;
-  border-radius: 50%;
-  margin: 30px auto;
-  animation: spin 0.8s linear infinite;
-}
+    .play:hover { background: #9f7aff; }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
+    #empty-state {
+      grid-column: 1 / -1;
+      padding: 34px 20px;
+      border: 1px dashed #41445a;
+      border-radius: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
 
-footer {
-  color: #888;
-  text-align: center;
-  padding: 40px;
-  font-size: 12px;
-}
+    footer { padding: 28px 5%; color: #888; font-size: 12px; text-align: center; }
 
-@media (max-width: 600px) {
-  nav { display: none; }
-  .hero h1 { font-size: 28px; }
-  .games {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-}
+    @media (max-width: 600px) {
+      .site-header { padding: 16px 5%; }
+      nav { gap: 12px; }
+      nav a { display: none; }
+      .hero { padding: 38px 24px; }
+      .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .cover { height: 120px; font-size: 48px; }
+      .details { padding: 12px; }
+      .details h3 { font-size: 16px; }
+    }
 
-</style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="GameVault home">🎮 GameVault</a>
+    <nav aria-label="Main navigation">
+      <a href="#">Home</a>
+      <a href="#catalogue">Games</a>
+      <button class="nav-button" id="random-game" type="button">Random game</button>
+    </nav>
+  </header>
 
-<header>
-  <div class="logo">🎮 GameVault</div>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#catalogue">Games</a>
-    <a onclick="randomGame()">Random game</a>
-  </nav>
-</header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="tag">THE ULTIMATE ONLINE ARCADE</div>
+      <h1 id="hero-title">Your next adventure starts here.</h1>
+      <p>Discover 50 popular games in one place.</p>
+    </section>
 
-<div class="hero">
-  <div class="tag">THE ULTIMATE ONLINE ARCADE</div>
-  <h1>Your next adventure starts here.</h1>
-  <p>Discover 50 popular games in one place.</p>
-</div>
+    <section class="catalogue-controls" aria-label="Find a game">
+      <label for="search" class="visually-hidden">Search games</label>
+      <input id="search" type="search" placeholder="🔍 Search your favourite games..." autocomplete="off">
+      <div class="categories" id="categories" aria-label="Filter by category"></div>
+    </section>
 
-<input id="search"
-placeholder="🔍 Search your favourite games..."
-oninput="showGames()">
+    <div class="section-heading" id="catalogue">
+      <h2>Discover games</h2>
+      <span id="result-count" aria-live="polite"></span>
+    </div>
+    <section class="games" id="games" aria-label="Game catalogue"></section>
+  </main>
 
-<div class="categories" id="categories"></div>
+  <footer>
+    © 2026 GameVault — Unofficial parody website. Not affiliated with the featured games.
+    Game links open Steam; availability and ownership requirements vary.
+  </footer>
 
-<h2 class="section-title" id="catalogue">Discover games</h2>
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <script>
+    const games = [
+      ["Minecraft",0,"🧱","Adventure"],["Fortnite",0,"🪂","Action"],["Roblox",0,"🎮","Adventure"],
+      ["Tiny Fishing",0,"🎣","Casual"],["Slope",0,"🟢","Arcade"],["Geometry Dash",322170,"🟨","Arcade"],
+      ["Among Us",945360,"🚀","Casual"],["Rocket League",252950,"🚗","Sports"],["Terraria",105600,"🌳","Adventure"],
+      ["Subway Surfers",0,"🚆","Arcade"],["Run 3",0,"👽","Arcade"],["Drift Boss",0,"🏎️","Racing"],
+      ["Moto X3M",0,"🏍️","Racing"],["Cookie Clicker",1454400,"🍪","Casual"],["Flappy Bird",0,"🐦","Arcade"],
+      ["2048",0,"🔢","Puzzle"],["Retro Bowl",0,"🏈","Sports"],["Basketball Stars",0,"🏀","Sports"],
+      ["Stickman Hook",0,"🪝","Arcade"],["Fireboy and Watergirl",0,"🔥","Puzzle"],["Crossy Road",0,"🐔","Arcade"],
+      ["Jetpack Joyride",0,"🚀","Arcade"],["Fruit Ninja",0,"🍉","Casual"],["Angry Birds",0,"🐤","Puzzle"],
+      ["Cut the Rope",0,"🍬","Puzzle"],["Papa's Pizzeria",0,"🍕","Casual"],["Papa's Freezeria",2291760,"🍦","Casual"],
+      ["Drive Mad",0,"🚙","Racing"],["Block Blast",0,"🧩","Puzzle"],["Getting Over It",240720,"🔨","Adventure"],
+      ["Baldi's Basics Plus",1275890,"📏","Horror"],["Five Nights at Freddy's",319510,"🐻","Horror"],
+      ["Poppy Playtime",1721470,"👹","Horror"],["Bendy and the Ink Machine",622650,"🖋️","Horror"],
+      ["Cuphead",268910,"☕","Action"],["Hollow Knight",367520,"⚔️","Adventure"],["Undertale",391540,"❤️","Adventure"],
+      ["Goat Simulator",265930,"🐐","Casual"],["SUPERHOT",322500,"🔴","Action"],
+      ["Totally Accurate Battle Simulator",508440,"⚔️","Action"],["Clustertruck",397950,"🚚","Arcade"],
+      ["Teardown",1167630,"💥","Action"],["The Backrooms",0,"🚪","Horror"],["Portal 2",620,"🌀","Puzzle"],
+      ["Stardew Valley",413150,"🌾","Casual"],["Garry's Mod",4000,"🔧","Casual"],
+      ["People Playground",1118200,"🧪","Casual"],["Human Fall Flat",477160,"🧍","Puzzle"],
+      ["Bloons TD 6",960090,"🎈","Puzzle"],["Fall Guys",1097150,"🏆","Arcade"]
+    ];
 
-<div class="games" id="games"></div>
+    const categories = ["All games", "Arcade", "Casual", "Racing", "Horror", "Adventure", "Action", "Sports", "Puzzle"];
+    const categoryArea = document.getElementById("categories");
+    const gameArea = document.getElementById("games");
+    const searchInput = document.getElementById("search");
+    let selectedCategory = "All games";
+    let visibleGames = games;
 
-<div id="loading">
-  <div class="loader"></div>
-  <h1 id="loadingTitle">Loading game...</h1>
-  <p>Preparing your gaming experience...</p>
-  <button onclick="cancelLoading()">Cancel</button>
-</div>
-
-<footer>
-  © 2026 GameVault — Unofficial parody website.
-  Not affiliated with the featured games.
-</footer>
-
-<script>
-
-const games = [
-  ["Minecraft",0,"🧱","Adventure"],
-  ["Fortnite",0,"🪂","Action"],
-  ["Roblox",0,"🎮","Adventure"],
-  ["Tiny Fishing",0,"🎣","Casual"],
-  ["Slope",0,"🟢","Arcade"],
-  ["Geometry Dash",322170,"🟨","Arcade"],
-  ["Among Us",945360,"🚀","Casual"],
-  ["Rocket League",252950,"🚗","Sports"],
-  ["Terraria",105600,"🌳","Adventure"],
-  ["Subway Surfers",0,"🚆","Arcade"],
-  ["Run 3",0,"👽","Arcade"],
-  ["Drift Boss",0,"🏎️","Racing"],
-  ["Moto X3M",0,"🏍️","Racing"],
-  ["Cookie Clicker",1454400,"🍪","Casual"],
-  ["Flappy Bird",0,"🐦","Arcade"],
-  ["2048",0,"🔢","Puzzle"],
-  ["Retro Bowl",0,"🏈","Sports"],
-  ["Basketball Stars",0,"🏀","Sports"],
-  ["Stickman Hook",0,"🪝","Arcade"],
-  ["Fireboy and Watergirl",0,"🔥","Puzzle"],
-  ["Crossy Road",0,"🐔","Arcade"],
-  ["Jetpack Joyride",0,"🚀","Arcade"],
-  ["Fruit Ninja",0,"🍉","Casual"],
-  ["Angry Birds",0,"🐤","Puzzle"],
-  ["Cut the Rope",0,"🍬","Puzzle"],
-  ["Papa's Pizzeria",0,"🍕","Casual"],
-  ["Papa's Freezeria",2291760,"🍦","Casual"],
-  ["Drive Mad",0,"🚙","Racing"],
-  ["Block Blast",0,"🧩","Puzzle"],
-  ["Getting Over It",240720,"🔨","Adventure"],
-  ["Baldi's Basics Plus",1275890,"📏","Horror"],
-  ["Five Nights at Freddy's",319510,"🐻","Horror"],
-  ["Poppy Playtime",1721470,"👹","Horror"],
-  ["Bendy and the Ink Machine",622650,"🖋️","Horror"],
-  ["Cuphead",268910,"☕","Action"],
-  ["Hollow Knight",367520,"⚔️","Adventure"],
-  ["Undertale",391540,"❤️","Adventure"],
-  ["Goat Simulator",265930,"🐐","Casual"],
-  ["SUPERHOT",322500,"🔴","Action"],
-  ["Totally Accurate Battle Simulator",508440,"⚔️","Action"],
-  ["Clustertruck",397950,"🚚","Arcade"],
-  ["Teardown",1167630,"💥","Action"],
-  ["The Backrooms",0,"🚪","Horror"],
-  ["Portal 2",620,"🌀","Puzzle"],
-  ["Stardew Valley",413150,"🌾","Casual"],
-  ["Garry's Mod",4000,"🔧","Casual"],
-  ["People Playground",1118200,"🧪","Casual"],
-  ["Human Fall Flat",477160,"🧍","Puzzle"],
-  ["Bloons TD 6",960090,"🎈","Puzzle"],
-  ["Fall Guys",1097150,"🏆","Arcade"]
-];
-
-const categories = [
-  "All games",
-  "Arcade",
-  "Casual",
-  "Racing",
-  "Horror",
-  "Adventure",
-  "Action",
-  "Sports",
-  "Puzzle"
-];
-
-let selected = "All games";
-let timer;
-
-function showCategories() {
-  const area = document.getElementById("categories");
-  area.innerHTML = "";
-
-  categories.forEach(category => {
-    const button = document.createElement("button");
-    button.textContent = category;
-
-    if (category === selected) {
-      button.className = "active";
+    function gameUrl(game) {
+      return game[1]
+        ? `https://store.steampowered.com/app/${game[1]}/`
+        : `https://store.steampowered.com/search/?term=${encodeURIComponent(game[0])}`;
     }
 
-    button.onclick = function() {
-      selected = category;
-      showCategories();
-      showGames();
-    };
-
-    area.appendChild(button);
-  });
-}
-
-function showGames() {
-  const search = document.getElementById("search").value.toLowerCase();
-  const area = document.getElementById("games");
-
-  area.innerHTML = "";
-
-  games.forEach(game => {
-
-    if (!game[0].toLowerCase().includes(search)) return;
-
-    if (selected !== "All games" && game[3] !== selected) return;
-
-    const card = document.createElement("div");
-
-    card.className = "game";
-
-    card.innerHTML = `
-      <div class="cover">${game[2]}</div>
-      <div class="details">
-        <h3>${game[0]}</h3>
-        <p>${game[3]}</p>
-        <button class="play">▶ Play now</button>
-      </div>
-    `;
-
-    if (game[1]) {
-      const cover = card.querySelector(".cover");
-      const image = document.createElement("img");
-
-      image.src = "https://cdn.akamai.steamstatic.com/steam/apps/" + game[1] + "/header.jpg";
-      image.alt = game[0];
-
-      image.onload = function() {
-        cover.textContent = "";
-        cover.appendChild(image);
-      };
+    function renderCategories() {
+      categoryArea.replaceChildren();
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "category";
+        button.textContent = category;
+        button.setAttribute("aria-pressed", String(category === selectedCategory));
+        button.addEventListener("click", () => {
+          selectedCategory = category;
+          renderCategories();
+          renderGames();
+        });
+        categoryArea.append(button);
+      });
     }
 
-    card.querySelector(".play").onclick = function() {
-      playGame(game[0]);
-    };
+    function renderGames() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      visibleGames = games.filter(game =>
+        game[0].toLocaleLowerCase().includes(query) &&
+        (selectedCategory === "All games" || game[3] === selectedCategory)
+      );
+      gameArea.replaceChildren();
+      document.getElementById("result-count").textContent =
+        `${visibleGames.length} ${visibleGames.length === 1 ? "game" : "games"}`;
 
-    area.appendChild(card);
-  });
+      if (!visibleGames.length) {
+        const emptyState = document.createElement("p");
+        emptyState.id = "empty-state";
+        emptyState.textContent = "No games found. Try another search or category.";
+        gameArea.append(emptyState);
+        return;
+      }
 
-  if (!area.children.length) {
-    area.textContent = "No games found.";
-  }
-}
+      visibleGames.forEach(game => {
+        const card = document.createElement("article");
+        card.className = "game";
 
-function playGame(name) {
-  clearTimeout(timer);
+        const cover = document.createElement("div");
+        cover.className = "cover";
+        cover.setAttribute("aria-label", `${game[0]} cover`);
+        cover.textContent = game[2];
 
-  document.getElementById("loadingTitle").textContent =
-    "Loading " + name + "...";
+        if (game[1]) {
+          const image = document.createElement("img");
+          image.src = `https://cdn.akamai.steamstatic.com/steam/apps/${game[1]}/header.jpg`;
+          image.alt = `${game[0]} cover`;
+          image.addEventListener("error", () => { cover.textContent = game[2]; }, { once: true });
+          cover.replaceChildren(image);
+        }
 
-  document.getElementById("loading").style.display = "block";
+        const details = document.createElement("div");
+        details.className = "details";
+        const title = document.createElement("h3");
+        title.textContent = game[0];
+        const category = document.createElement("p");
+        category.textContent = game[3];
+        const link = document.createElement("a");
+        link.className = "play";
+        link.href = gameUrl(game);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View game";
+        details.append(title, category, link);
+        card.append(cover, details);
+        gameArea.append(card);
+      });
+    }
 
-  timer = setTimeout(function() {
-    document.getElementById("loading").style.display = "none";
-    window.location.href =
-      "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-  }, 2500);
-}
+    searchInput.addEventListener("input", renderGames);
+    document.getElementById("random-game").addEventListener("click", () => {
+      const choices = visibleGames.length ? visibleGames : games;
+      const game = choices[Math.floor(Math.random() * choices.length)];
+      window.open(gameUrl(game), "_blank", "noopener,noreferrer");
+    });
 
-function cancelLoading() {
-  clearTimeout(timer);
-  document.getElementById("loading").style.display = "none";
-}
-
-function randomGame() {
-  const game = games[Math.floor(Math.random() * games.length)];
-  playGame(game[0]);
-}
-
-showCategories();
-showGames();
-
-</script>
-
+    renderCategories();
+    renderGames();
+  </script>
 </body>
 </html>
