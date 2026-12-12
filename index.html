@@ -1,53 +1,429 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameVault - Online Arcade</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0d101b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #171a29;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #303345;
+}
+
+.logo {
+  color: #a78bfa;
+  font-weight: bold;
+  font-size: 28px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(120deg, #5129a8, #171a29);
+  margin: 30px 5%;
+  border-radius: 20px;
+  padding: 50px 35px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 17px;
+}
+
+.tag {
+  color: #d7c5ff;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+#search {
+  background: #202437;
+  color: white;
+  border: 1px solid #41445a;
+  border-radius: 10px;
+  padding: 15px;
+  width: 90%;
+  margin: 0 5%;
+  font-size: 16px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 5%;
+}
+
+.categories button {
+  background: #25283b;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.categories button:hover,
+.categories button.active {
+  background: #8055ff;
+}
+
+.section-title {
+  margin: 25px 5%;
+  font-size: 25px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin: 20px 5%;
+}
+
+.game {
+  background: #1b1e30;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: 0.25s;
+  border: 1px solid #303345;
+}
+
+.game:hover {
+  transform: translateY(-7px);
+  border-color: #a78bfa;
+  box-shadow: 0 0 20px #8055ff44;
+}
+
+.cover {
+  height: 145px;
+  background: linear-gradient(135deg, #47327a, #202438);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details {
+  padding: 15px;
+}
+
+.details h3 {
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+
+.details p {
+  color: #a3a5b5;
+  font-size: 13px;
+}
+
+.play {
+  width: 100%;
+  background: #8055ff;
+  border: none;
+  color: white;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.play:hover {
+  background: #9f7aff;
+}
+
+#loading {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0d101b;
+  z-index: 100;
+  text-align: center;
+  padding: 25vh 20px;
+}
+
+.loader {
+  width: 65px;
+  height: 65px;
+  border: 6px solid #34344a;
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  margin: 30px auto;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+footer {
+  color: #888;
+  text-align: center;
+  padding: 40px;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  nav { display: none; }
+  .hero h1 { font-size: 28px; }
+  .games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 GameVault</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#catalogue">Games</a>
+    <a onclick="randomGame()">Random game</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">THE ULTIMATE ONLINE ARCADE</div>
+  <h1>Your next adventure starts here.</h1>
+  <p>Discover 50 popular games in one place.</p>
+</div>
+
+<input id="search"
+placeholder="🔍 Search your favourite games..."
+oninput="showGames()">
+
+<div class="categories" id="categories"></div>
+
+<h2 class="section-title" id="catalogue">Discover games</h2>
+
+<div class="games" id="games"></div>
+
+<div id="loading">
+  <div class="loader"></div>
+  <h1 id="loadingTitle">Loading game...</h1>
+  <p>Preparing your gaming experience...</p>
+  <button onclick="cancelLoading()">Cancel</button>
+</div>
+
+<footer>
+  © 2026 GameVault — Unofficial parody website.
+  Not affiliated with the featured games.
+</footer>
+
+<script>
+
 const games = [
-  ["Minecraft", 0, "🧱"],
-  ["Fortnite", 0, "🪂"],
-  ["Roblox", 0, "🎮"],
-  ["Rocket League", 252950, "🚗"],
-  ["Among Us", 945360, "🚀"],
-  ["Geometry Dash", 322170, "🟨"],
-  ["Terraria", 105600, "🌳"],
-  ["Fall Guys", 1097150, "🏆"],
-  ["Subway Surfers", 0, "🚆"],
-  ["Portal 2", 620, "🌀"],
-  ["Stardew Valley", 413150, "🌾"],
-  ["Garry's Mod", 4000, "🔧"],
-  ["People Playground", 1118200, "🧪"],
-  ["Human Fall Flat", 477160, "🧍"],
-  ["Bloons TD 6", 960090, "🎈"],
-  ["Tiny Fishing", 0, "🎣"],
-  ["Slope", 0, "🟢"],
-  ["Run 3", 0, "👽"],
-  ["Drift Boss", 0, "🏎️"],
-  ["Moto X3M", 0, "🏍️"],
-  ["Cookie Clicker", 1454400, "🍪"],
-  ["Flappy Bird", 0, "🐦"],
-  ["2048", 0, "🔢"],
-  ["Retro Bowl", 0, "🏈"],
-  ["Basketball Stars", 0, "🏀"],
-  ["Stickman Hook", 0, "🪝"],
-  ["Fireboy and Watergirl", 0, "🔥"],
-  ["Crossy Road", 0, "🐔"],
-  ["Jetpack Joyride", 0, "🚀"],
-  ["Fruit Ninja", 0, "🍉"],
-  ["Angry Birds", 0, "🐤"],
-  ["Cut the Rope", 0, "🍬"],
-  ["Papa's Pizzeria", 0, "🍕"],
-  ["Papa's Freezeria Deluxe", 2291760, "🍦"],
-  ["Drive Mad", 0, "🚙"],
-  ["Block Blast", 0, "🧩"],
-  ["Getting Over It", 240720, "🔨"],
-  ["Baldi's Basics Plus", 1275890, "📏"],
-  ["Five Nights at Freddy's", 319510, "🐻"],
-  ["Poppy Playtime", 1721470, "👹"],
-  ["Bendy and the Ink Machine", 622650, "🖋️"],
-  ["Cuphead", 268910, "☕"],
-  ["Hollow Knight", 367520, "⚔️"],
-  ["Undertale", 391540, "❤️"],
-  ["Goat Simulator", 265930, "🐐"],
-  ["Superhot", 322500, "🔴"],
-  ["Totally Accurate Battle Simulator", 508440, "⚔️"],
-  ["Clustertruck", 397950, "🚚"],
-  ["Teardown", 1167630, "💥"],
-  ["The Backrooms", 0, "🚪"]
+  ["Minecraft",0,"🧱","Adventure"],
+  ["Fortnite",0,"🪂","Action"],
+  ["Roblox",0,"🎮","Adventure"],
+  ["Tiny Fishing",0,"🎣","Casual"],
+  ["Slope",0,"🟢","Arcade"],
+  ["Geometry Dash",322170,"🟨","Arcade"],
+  ["Among Us",945360,"🚀","Casual"],
+  ["Rocket League",252950,"🚗","Sports"],
+  ["Terraria",105600,"🌳","Adventure"],
+  ["Subway Surfers",0,"🚆","Arcade"],
+  ["Run 3",0,"👽","Arcade"],
+  ["Drift Boss",0,"🏎️","Racing"],
+  ["Moto X3M",0,"🏍️","Racing"],
+  ["Cookie Clicker",1454400,"🍪","Casual"],
+  ["Flappy Bird",0,"🐦","Arcade"],
+  ["2048",0,"🔢","Puzzle"],
+  ["Retro Bowl",0,"🏈","Sports"],
+  ["Basketball Stars",0,"🏀","Sports"],
+  ["Stickman Hook",0,"🪝","Arcade"],
+  ["Fireboy and Watergirl",0,"🔥","Puzzle"],
+  ["Crossy Road",0,"🐔","Arcade"],
+  ["Jetpack Joyride",0,"🚀","Arcade"],
+  ["Fruit Ninja",0,"🍉","Casual"],
+  ["Angry Birds",0,"🐤","Puzzle"],
+  ["Cut the Rope",0,"🍬","Puzzle"],
+  ["Papa's Pizzeria",0,"🍕","Casual"],
+  ["Papa's Freezeria",2291760,"🍦","Casual"],
+  ["Drive Mad",0,"🚙","Racing"],
+  ["Block Blast",0,"🧩","Puzzle"],
+  ["Getting Over It",240720,"🔨","Adventure"],
+  ["Baldi's Basics Plus",1275890,"📏","Horror"],
+  ["Five Nights at Freddy's",319510,"🐻","Horror"],
+  ["Poppy Playtime",1721470,"👹","Horror"],
+  ["Bendy and the Ink Machine",622650,"🖋️","Horror"],
+  ["Cuphead",268910,"☕","Action"],
+  ["Hollow Knight",367520,"⚔️","Adventure"],
+  ["Undertale",391540,"❤️","Adventure"],
+  ["Goat Simulator",265930,"🐐","Casual"],
+  ["SUPERHOT",322500,"🔴","Action"],
+  ["Totally Accurate Battle Simulator",508440,"⚔️","Action"],
+  ["Clustertruck",397950,"🚚","Arcade"],
+  ["Teardown",1167630,"💥","Action"],
+  ["The Backrooms",0,"🚪","Horror"],
+  ["Portal 2",620,"🌀","Puzzle"],
+  ["Stardew Valley",413150,"🌾","Casual"],
+  ["Garry's Mod",4000,"🔧","Casual"],
+  ["People Playground",1118200,"🧪","Casual"],
+  ["Human Fall Flat",477160,"🧍","Puzzle"],
+  ["Bloons TD 6",960090,"🎈","Puzzle"],
+  ["Fall Guys",1097150,"🏆","Arcade"]
 ];
+
+const categories = [
+  "All games",
+  "Arcade",
+  "Casual",
+  "Racing",
+  "Horror",
+  "Adventure",
+  "Action",
+  "Sports",
+  "Puzzle"
+];
+
+let selected = "All games";
+let timer;
+
+function showCategories() {
+  const area = document.getElementById("categories");
+  area.innerHTML = "";
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.textContent = category;
+
+    if (category === selected) {
+      button.className = "active";
+    }
+
+    button.onclick = function() {
+      selected = category;
+      showCategories();
+      showGames();
+    };
+
+    area.appendChild(button);
+  });
+}
+
+function showGames() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const area = document.getElementById("games");
+
+  area.innerHTML = "";
+
+  games.forEach(game => {
+
+    if (!game[0].toLowerCase().includes(search)) return;
+
+    if (selected !== "All games" && game[3] !== selected) return;
+
+    const card = document.createElement("div");
+
+    card.className = "game";
+
+    card.innerHTML = `
+      <div class="cover">${game[2]}</div>
+      <div class="details">
+        <h3>${game[0]}</h3>
+        <p>${game[3]}</p>
+        <button class="play">▶ Play now</button>
+      </div>
+    `;
+
+    if (game[1]) {
+      const cover = card.querySelector(".cover");
+      const image = document.createElement("img");
+
+      image.src = "https://cdn.akamai.steamstatic.com/steam/apps/" + game[1] + "/header.jpg";
+      image.alt = game[0];
+
+      image.onload = function() {
+        cover.textContent = "";
+        cover.appendChild(image);
+      };
+    }
+
+    card.querySelector(".play").onclick = function() {
+      playGame(game[0]);
+    };
+
+    area.appendChild(card);
+  });
+
+  if (!area.children.length) {
+    area.textContent = "No games found.";
+  }
+}
+
+function playGame(name) {
+  clearTimeout(timer);
+
+  document.getElementById("loadingTitle").textContent =
+    "Loading " + name + "...";
+
+  document.getElementById("loading").style.display = "block";
+
+  timer = setTimeout(function() {
+    document.getElementById("loading").style.display = "none";
+    window.location.href =
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+  }, 2500);
+}
+
+function cancelLoading() {
+  clearTimeout(timer);
+  document.getElementById("loading").style.display = "none";
+}
+
+function randomGame() {
+  const game = games[Math.floor(Math.random() * games.length)];
+  playGame(game[0]);
+}
+
+showCategories();
+showGames();
+
+</script>
+
+</body>
+</html>
