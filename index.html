@@ -244,7 +244,7 @@
 
   <footer>
     © 2026 GameVault — Unofficial parody website. Not affiliated with the featured games.
-    Game links open Steam; availability and ownership requirements vary.
+    Game links open an external video.
   </footer>
 
   <style>
@@ -291,9 +291,7 @@
     let visibleGames = games;
 
     function gameUrl(game) {
-      return game[1]
-        ? `https://store.steampowered.com/app/${game[1]}/`
-        : `https://store.steampowered.com/search/?term=${encodeURIComponent(game[0])}`;
+      return "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
     }
 
     function renderCategories() {
